@@ -1,8 +1,10 @@
 package com.example.lap8.dto;
 
 import java.time.LocalDateTime;
+import org.springframework.hateoas.RepresentationModel; // Import quan trọng
 
-public class CustomerResponseDTO {
+// Kế thừa RepresentationModel<CustomerResponseDTO>
+public class CustomerResponseDTO extends RepresentationModel<CustomerResponseDTO> {
     
     private Long id;
     private String customerCode;
@@ -29,69 +31,28 @@ public class CustomerResponseDTO {
         this.createdAt = createdAt;
     }
     
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    // Getters and Setters (Giữ nguyên như cũ)
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
     
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getCustomerCode() { return customerCode; }
+    public void setCustomerCode(String customerCode) { this.customerCode = customerCode; }
     
-    public String getCustomerCode() {
-        return customerCode;
-    }
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
     
-    public void setCustomerCode(String customerCode) {
-        this.customerCode = customerCode;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
     
-    public String getFullName() {
-        return fullName;
-    }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
     
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
     
-    public String getEmail() {
-        return email;
-    }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
     
-    public void setEmail(String email) {
-        this.email = email;
-    }
-    
-    public String getPhone() {
-        return phone;
-    }
-    
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-    
-    public String getAddress() {
-        return address;
-    }
-    
-    public void setAddress(String address) {
-        this.address = address;
-    }
-    
-    public String getStatus() {
-        return status;
-    }
-    
-    public void setStatus(String status) {
-        this.status = status;
-    }
-    
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-    
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }
-
